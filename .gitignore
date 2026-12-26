@@ -1,0 +1,5 @@
+.env
+__pycache__/
+rapport.html
+# external downloaded datasets (re-downloadable, see benchmark/README.md)
+data/external/

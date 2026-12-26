@@ -1,0 +1,271 @@
+{
+ "generated_at_utc": "2026-12-14T01:06:28.108203+00:00",
+ "source_file": "HI-Small_Trans.csv",
+ "dataset": "IBM AMLWorld HI-Small (NeurIPS 2023 ; miroir HuggingFace OsamaMIT/IBM-AML-HI-Small)",
+ "rows": 5078345,
+ "dropped_bad_timestamp": 0,
+ "laundering": 5177,
+ "laundering_rate": 0.0010194266045335635,
+ "period": [
+  "2022-09-01 00:00:00",
+  "2022-09-18 16:18:00"
+ ],
+ "distinct_senders": 496999,
+ "distinct_dests": 420640,
+ "self_loops_sender_eq_dest": 591212,
+ "top_currencies": [
+  {
+   "devise": "US Dollar",
+   "count": 1895172
+  },
+  {
+   "devise": "Euro",
+   "count": 1168297
+  },
+  {
+   "devise": "Swiss Franc",
+   "count": 234860
+  },
+  {
+   "devise": "Yuan",
+   "count": 213752
+  },
+  {
+   "devise": "Shekel",
+   "count": 192184
+  },
+  {
+   "devise": "Rupee",
+   "count": 190202
+  },
+  {
+   "devise": "UK Pound",
+   "count": 180738
+  },
+  {
+   "devise": "Yen",
+   "count": 155209
+  },
+  {
+   "devise": "Ruble",
+   "count": 155178
+  },
+  {
+   "devise": "Bitcoin",
+   "count": 146066
+  }
+ ],
+ "top_formats": [
+  {
+   "format_paiement": "Cheque",
+   "count": 1864331
+  },
+  {
+   "format_paiement": "Credit Card",
+   "count": 1323324
+  },
+  {
+   "format_paiement": "ACH",
+   "count": 600797
+  },
+  {
+   "format_paiement": "Cash",
+   "count": 490891
+  },
+  {
+   "format_paiement": "Reinvestment",
+   "count": 481056
+  },
+  {
+   "format_paiement": "Wire",
+   "count": 171855
+  },
+  {
+   "format_paiement": "Bitcoin",
+   "count": 146091
+  }
+ ],
+ "pattern_attempts": {
+  "FAN-OUT": {
+   "attempts": 48,
+   "transactions": 342
+  },
+  "CYCLE": {
+   "attempts": 54,
+   "transactions": 287
+  },
+  "GATHER-SCATTER": {
+   "attempts": 51,
+   "transactions": 716
+  },
+  "STACK": {
+   "attempts": 43,
+   "transactions": 466
+  },
+  "RANDOM": {
+   "attempts": 41,
+   "transactions": 191
+  },
+  "BIPARTITE": {
+   "attempts": 49,
+   "transactions": 263
+  },
+  "FAN-IN": {
+   "attempts": 40,
+   "transactions": 318
+  },
+  "SCATTER-GATHER": {
+   "attempts": 44,
+   "transactions": 626
+  }
+ },
+ "features_used": [
+  "montant",
+  "ratio_moy_30j",
+  "nb_24h",
+  "nb_10min",
+  "montant_rond",
+  "sous_seuil",
+  "aller_retour"
+ ],
+ "features_dropped": [
+  "nb_pays_30j",
+  "pays_risque",
+  "age_compte_jours"
+ ],
+ "split_method": "quantiles temporels 70/85 % des lignes (par date) ; queues de motifs 09-11..18 incluses dans le test",
+ "daily_counts": [
+  {
+   "jour": "2022-09-01",
+   "n": 1114921,
+   "laundering": 322
+  },
+  {
+   "jour": "2022-09-02",
+   "n": 754449,
+   "laundering": 408
+  },
+  {
+   "jour": "2022-09-03",
+   "n": 207382,
+   "laundering": 391
+  },
+  {
+   "jour": "2022-09-04",
+   "n": 207430,
+   "laundering": 407
+  },
+  {
+   "jour": "2022-09-05",
+   "n": 482650,
+   "laundering": 471
+  },
+  {
+   "jour": "2022-09-06",
+   "n": 482089,
+   "laundering": 531
+  },
+  {
+   "jour": "2022-09-07",
+   "n": 482751,
+   "laundering": 497
+  },
+  {
+   "jour": "2022-09-08",
+   "n": 482773,
+   "laundering": 539
+  },
+  {
+   "jour": "2022-09-09",
+   "n": 654467,
+   "laundering": 514
+  },
+  {
+   "jour": "2022-09-10",
+   "n": 208325,
+   "laundering": 442
+  },
+  {
+   "jour": "2022-09-11",
+   "n": 396,
+   "laundering": 232
+  },
+  {
+   "jour": "2022-09-12",
+   "n": 281,
+   "laundering": 170
+  },
+  {
+   "jour": "2022-09-13",
+   "n": 184,
+   "laundering": 106
+  },
+  {
+   "jour": "2022-09-14",
+   "n": 121,
+   "laundering": 70
+  },
+  {
+   "jour": "2022-09-15",
+   "n": 46,
+   "laundering": 28
+  },
+  {
+   "jour": "2022-09-16",
+   "n": 46,
+   "laundering": 26
+  },
+  {
+   "jour": "2022-09-17",
+   "n": 23,
+   "laundering": 15
+  },
+  {
+   "jour": "2022-09-18",
+   "n": 11,
+   "laundering": 8
+  }
+ ],
+ "splits_temporal_70_15_15": {
+  "train": {
+   "n": 3555970,
+   "n_pos": 2857
+  },
+  "valid": {
+   "n": 763428,
+   "n_pos": 760
+  },
+  "test": {
+   "n": 758947,
+   "n_pos": 1560
+  }
+ },
+ "gbt_params": {
+  "maxIter": 30,
+  "maxDepth": 5,
+  "seed": 42,
+  "class_weight_pos": 1243.6517325866294
+ },
+ "metrics_test": {
+  "precision": 0.041507740632712585,
+  "recall": 0.11858974358974358,
+  "f1": 0.06149243809207246,
+  "tp": 185,
+  "fp": 4272,
+  "fn": 1375,
+  "auc": 0.8571964987719414,
+  "pr_auc": 0.022055052165907325,
+  "threshold": 0.9,
+  "alert_rate_test": 0.005872610340379499,
+  "prevalence_test": 0.0020554794998860265
+ },
+ "feature_importances": {
+  "montant": 0.3304,
+  "ratio_moy_30j": 0.2232,
+  "nb_24h": 0.2858,
+  "nb_10min": 0.1314,
+  "montant_rond": 0.0,
+  "sous_seuil": 0.0013,
+  "aller_retour": 0.0278
+ }
+}

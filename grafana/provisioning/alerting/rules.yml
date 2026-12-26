@@ -1,0 +1,59 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: aml_stream
+    folder: AML Alerts
+    interval: 1m
+    rules:
+      - uid: aml-alerts-pic
+        title: Alertes AML soutenues (moyenne > 3/min)
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: aml-mysql
+            model:
+              refId: A
+              datasource:
+                type: mysql
+                uid: aml-mysql
+              format: time_series
+              rawQuery: true
+              rawSql: SELECT $__timeGroup(ts, '1m') AS time, SUM(nb_alerts) AS alerts FROM stream_metrics WHERE $__timeFilter(ts) GROUP BY 1 ORDER BY 1
+          - refId: B
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              params: [mean]
+              refId: B
+              expression: A
+              reducer: mean
+              settings:
+                mode: dropNN
+          - refId: C
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              params: [gt, "3"]
+              refId: C
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [3]
+        noDataState: NoData
+        execErrState: Error
+        for: 2m
+        annotations:
+          summary: Pic d'alertes AML détecté
+          description: La moyenne d'alertes par minute dépasse 3 sur les 10 dernières minutes — vérifier le dashboard décisionnel et le flux stream.
+        labels:
+          service: aml

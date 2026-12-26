@@ -1,0 +1,9 @@
+apiVersion: 1
+policies:
+  - receiver: AML Webhook (démo)
+    group_by:
+      - grafana_folder
+      - alertname
+    group_wait: 10s
+    group_interval: 1m
+    repeat_interval: 10m

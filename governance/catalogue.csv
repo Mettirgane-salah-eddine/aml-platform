@@ -1,0 +1,12 @@
+table,column,layer,classification,owner,retention,protection
+banque.transactions,id_compte_source,source,personnel,Person 1,bank system of record,access limited to app and debezium users
+banque.transactions,montant,source,sensible,Person 1,bank system of record,access limited
+bronze/tx_batch,id_compte_source,bronze,personnel,Person 1,30 days,restricted volume
+bronze/tx_stream,value,bronze,personnel,Person 1,30 days,restricted volume
+silver/tx_batch,compte_hash,silver,personnel,Person 1,13 months,salted SHA-256 (pseudonymised)
+silver/tx_batch,client_hash,silver,personnel,Person 1,13 months,salted SHA-256 (pseudonymised)
+silver/tx_batch,montant_eur,silver,sensible,Person 1,13 months,restricted volume
+gold/features_ml,suspect,gold,sensible,Person 2,26 months,restricted volume
+gold/alertes_batch,score,gold,sensible,Person 2,26 months,analysts read-only
+gold/risque_client,client_hash,gold,personnel,Person 3,26 months,analysts read-only; no name or IBAN
+gold/volume_pays,volume_eur,gold,public,Person 3,26 months,aggregated

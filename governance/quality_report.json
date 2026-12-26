@@ -1,0 +1,260 @@
+{
+  "success": true,
+  "results": [
+    {
+      "success": true,
+      "expectation_config": {
+        "type": "expect_column_values_to_be_between",
+        "kwargs": {
+          "batch_id": "spark-silver_input",
+          "column": "montant",
+          "mostly": 0.99,
+          "min_value": 0.0,
+          "strict_min": true
+        },
+        "meta": {},
+        "id": "a31f59da-388e-457c-942c-dcb6e43437ff",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 50000,
+        "unexpected_count": 43,
+        "unexpected_percent": 0.086,
+        "partial_unexpected_list": [
+          -22.05,
+          -47.55,
+          -547.03,
+          -64.43,
+          -116.58,
+          -98.76,
+          -597.79,
+          -360.95,
+          -1000.0,
+          -120.32,
+          -177.05,
+          -140.58,
+          -314.21,
+          -83.78,
+          -103.33,
+          -981.75,
+          -1661.6,
+          -475.27,
+          -1661.43,
+          -59.17
+        ],
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_percent_total": 0.086,
+        "unexpected_percent_nonmissing": 0.086,
+        "partial_unexpected_counts": [
+          {
+            "value": -1661.6,
+            "count": 1
+          },
+          {
+            "value": -1661.43,
+            "count": 1
+          },
+          {
+            "value": -1000.0,
+            "count": 1
+          },
+          {
+            "value": -981.75,
+            "count": 1
+          },
+          {
+            "value": -597.79,
+            "count": 1
+          },
+          {
+            "value": -547.03,
+            "count": 1
+          },
+          {
+            "value": -475.27,
+            "count": 1
+          },
+          {
+            "value": -360.95,
+            "count": 1
+          },
+          {
+            "value": -314.21,
+            "count": 1
+          },
+          {
+            "value": -177.05,
+            "count": 1
+          },
+          {
+            "value": -140.58,
+            "count": 1
+          },
+          {
+            "value": -120.32,
+            "count": 1
+          },
+          {
+            "value": -116.58,
+            "count": 1
+          },
+          {
+            "value": -103.33,
+            "count": 1
+          },
+          {
+            "value": -98.76,
+            "count": 1
+          },
+          {
+            "value": -83.78,
+            "count": 1
+          },
+          {
+            "value": -64.43,
+            "count": 1
+          },
+          {
+            "value": -59.17,
+            "count": 1
+          },
+          {
+            "value": -47.55,
+            "count": 1
+          },
+          {
+            "value": -22.05,
+            "count": 1
+          }
+        ]
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": true,
+      "expectation_config": {
+        "type": "expect_column_values_to_not_be_null",
+        "kwargs": {
+          "batch_id": "spark-silver_input",
+          "column": "date_transaction",
+          "mostly": 0.99
+        },
+        "meta": {},
+        "id": "0f2b94a5-d119-4288-ad97-5b734a410afc",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 50000,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "partial_unexpected_list": [],
+        "partial_unexpected_counts": []
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": true,
+      "expectation_config": {
+        "type": "expect_column_values_to_be_unique",
+        "kwargs": {
+          "batch_id": "spark-silver_input",
+          "column": "id_transaction"
+        },
+        "meta": {},
+        "id": "2b6f4736-973a-4628-90b6-2741d34ce5d2",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 50000,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "partial_unexpected_list": [],
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_counts": []
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": true,
+      "expectation_config": {
+        "type": "expect_column_values_to_be_in_set",
+        "kwargs": {
+          "batch_id": "spark-silver_input",
+          "column": "devise",
+          "mostly": 0.99,
+          "value_set": [
+            "EUR",
+            "USD",
+            "GBP",
+            "MAD"
+          ]
+        },
+        "meta": {},
+        "id": "a8e78be8-0609-4ec9-8001-6ee54b29e566",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 50000,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "partial_unexpected_list": [],
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_counts": []
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    }
+  ],
+  "suite_name": "transactions",
+  "suite_parameters": {},
+  "statistics": {
+    "evaluated_expectations": 4,
+    "successful_expectations": 4,
+    "unsuccessful_expectations": 0,
+    "success_percent": 100.0
+  },
+  "meta": {
+    "great_expectations_version": "1.25.0",
+    "batch_spec": {
+      "batch_data": "SparkDataFrame"
+    },
+    "batch_markers": {
+      "ge_load_time": "20261213T184539.018443Z"
+    },
+    "active_batch_definition": {
+      "datasource_name": "spark",
+      "data_connector_name": "fluent",
+      "data_asset_name": "silver_input",
+      "batch_identifiers": {
+        "dataframe": "<DATAFRAME>"
+      }
+    }
+  },
+  "id": null
+}

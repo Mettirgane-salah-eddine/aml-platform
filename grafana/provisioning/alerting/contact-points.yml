@@ -1,0 +1,11 @@
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: AML Webhook (démo)
+    receivers:
+      - uid: aml-webhook
+        type: webhook
+        settings:
+          url: "http://webhook-sink:9000/aml-alert"
+          httpMethod: POST
+        disableResolveMessage: false
